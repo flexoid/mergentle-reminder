@@ -1,3 +1,5 @@
+
+
 # Mergentle Reminder
 
 ![Workflow status](https://github.com/flexoid/mergentle-reminder/actions/workflows/main.yml/badge.svg)
@@ -96,7 +98,7 @@ Create a secret for the GitLab API token and Slack webhook URL:
 kubectl -n mergentle-reminder create secret generic mergentle-reminder-secrets --from-literal=gitlab-token=<your_gitlab_token> --from-literal=slack-webhook-url=<your_slack_webhook_url>
 ```
 
-Edit `schedule` in `k8s/cronjob.yaml` to specify the desired schedule. Set to run every hour by default.
+Edit `schedule` in `k8s/cronjob.yaml` to specify the desired schedule. Set to run every working day at 7:00 and 13:00 UTC by default.
 See the [CronJob documentation](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) for more information.
 
 Make sure that the config does not include `cron_schedule` field, see
@@ -107,7 +109,7 @@ Apply the Kubernetes manifests:
 kubectl apply -f k8s/
 ```
 
-The application will now run as a CronJob in your Kubernetes cluster, periodically sending reminders to the configured Slack channel.
+The application will now run will now run as a CronJob in your Kubernetes cluster, periodically sending reminders to the configured Slack channel.
 
 It is possible to create a new job manually for testing purposes:
 
